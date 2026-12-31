@@ -240,6 +240,8 @@ curl -I https://toolkit.example.org/assets/toolkit.css
 curl -I https://toolkit.example.org/oai-pmh/
 curl -I https://toolkit.example.org/doi-xml-repair/
 curl -I https://toolkit.example.org/doi-xml-repair/doi_xml_repair.py
+curl -I https://toolkit.example.org/crossref-xml-check/
+curl -I https://toolkit.example.org/crossref-xml-check/schemas/catalog.json
 curl -I https://toolkit.example.org/arjuna-2021/
 curl -I https://toolkit.example.org/arjuna-2026/
 curl -I https://toolkit.example.org/doaj-precheck/

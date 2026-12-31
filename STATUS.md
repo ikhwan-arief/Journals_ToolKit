@@ -76,6 +76,7 @@ Semua URL berikut sudah diverifikasi dengan request HEAD dan mengembalikan `HTTP
 | Simulasi Arjuna 2021 | `https://ikhwan-arief.github.io/Journals_ToolKit/arjuna-2021/` | `200` |
 | DOAJ Precheck | `https://ikhwan-arief.github.io/Journals_ToolKit/doaj-precheck/` | `200` |
 | DOI XML Repair | `https://ikhwan-arief.github.io/Journals_ToolKit/doi-xml-repair/` | `200` |
+| Crossref XML Check | `https://ikhwan-arief.github.io/Journals_ToolKit/crossref-xml-check/` | `Siap deploy` |
 | Evaluasi Diri Jurnal | `https://ikhwan-arief.github.io/Journals_ToolKit/evaluasi-diri-jurnal/` | `200` |
 
 ## Daftar Aplikasi
@@ -149,6 +150,15 @@ Fungsi yang dipertahankan:
 - Copy XML output.
 - Download XML output.
 - Pemrosesan berjalan di browser melalui Pyodide.
+
+### 3b. Crossref XML Check
+
+| Item | Status |
+| --- | --- |
+| Path | `docs/crossref-xml-check/index.html` |
+| URL | `/crossref-xml-check/` |
+| Fungsi | Validasi XSD resmi Crossref (`4.3.6`–`5.5.0`), pemeriksaan semantik pra-deposit, skor kualitas Participation Report, dan sanitasi XML OJS otomatis |
+| Desain | Memakai `toolkit.css` dengan gaya Cal.com-inspired seragam |
 
 ### 4. Simulasi Penilaian Arjuna 2021
 

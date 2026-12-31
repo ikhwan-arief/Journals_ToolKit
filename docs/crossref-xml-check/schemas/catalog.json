@@ -1,0 +1,60 @@
+{
+  "defaultVersion": "5.3.1",
+  "latestVersion": "5.5.0",
+  "versions": [
+    {
+      "version": "4.3.6",
+      "targetNamespace": "http://www.crossref.org/schema/4.3.6",
+      "canonicalXsdUrl": "https://www.crossref.org/schemas/crossref4.3.6.xsd",
+      "legacyDataXsdUrl": "http://data.crossref.org/schemas/crossref4.3.6.xsd",
+      "file": "crossref-4.3.6.json",
+      "bytes": 608027,
+      "elementCount": 438
+    },
+    {
+      "version": "4.4.2",
+      "targetNamespace": "http://www.crossref.org/schema/4.4.2",
+      "canonicalXsdUrl": "https://www.crossref.org/schemas/crossref4.4.2.xsd",
+      "legacyDataXsdUrl": "http://data.crossref.org/schemas/crossref4.4.2.xsd",
+      "file": "crossref-4.4.2.json",
+      "bytes": 584716,
+      "elementCount": 477
+    },
+    {
+      "version": "5.3.0",
+      "targetNamespace": "http://www.crossref.org/schema/5.3.0",
+      "canonicalXsdUrl": "https://www.crossref.org/schemas/crossref5.3.0.xsd",
+      "legacyDataXsdUrl": "http://data.crossref.org/schemas/crossref5.3.0.xsd",
+      "file": "crossref-5.3.0.json",
+      "bytes": 623228,
+      "elementCount": 495
+    },
+    {
+      "version": "5.3.1",
+      "targetNamespace": "http://www.crossref.org/schema/5.3.1",
+      "canonicalXsdUrl": "https://www.crossref.org/schemas/crossref5.3.1.xsd",
+      "legacyDataXsdUrl": "http://data.crossref.org/schemas/crossref5.3.1.xsd",
+      "file": "crossref-5.3.1.json",
+      "bytes": 623239,
+      "elementCount": 495
+    },
+    {
+      "version": "5.4.0",
+      "targetNamespace": "http://www.crossref.org/schema/5.4.0",
+      "canonicalXsdUrl": "https://www.crossref.org/schemas/crossref5.4.0.xsd",
+      "legacyDataXsdUrl": "http://data.crossref.org/schemas/crossref5.4.0.xsd",
+      "file": "crossref-5.4.0.json",
+      "bytes": 2079981,
+      "elementCount": 500
+    },
+    {
+      "version": "5.5.0",
+      "targetNamespace": "http://www.crossref.org/schema/5.5.0",
+      "canonicalXsdUrl": "https://www.crossref.org/schemas/crossref5.5.0.xsd",
+      "legacyDataXsdUrl": "http://data.crossref.org/schemas/crossref5.5.0.xsd",
+      "file": "crossref-5.5.0.json",
+      "bytes": 2083387,
+      "elementCount": 501
+    }
+  ]
+}

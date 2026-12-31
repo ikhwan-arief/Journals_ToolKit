@@ -17,6 +17,7 @@ https://ikhwan-arief.github.io/Journals_ToolKit/
 | Validator OAI-PMH Jurnal OJS | `/oai-pmh/` | Validasi endpoint OAI-PMH, metadata publik, dan rekomendasi teknis untuk harvester. |
 | OJS Version Checker | `/ojs-version-checker/` | Pemeriksaan versi OJS, status LTS/EOL, kompatibilitas PHP, jalur upgrade, dan status keaktifan OAI-PMH secara batch (maksimal 10 URL). |
 | DOI XML Repair | `/doi-xml-repair/` | Perbaikan XML Crossref dengan mempertahankan DOI artikel lama, mapping artikel, copy, dan download XML hasil. |
+| Crossref XML Check | `/crossref-xml-check/` | Validasi XSD resmi Crossref (`4.3.6`–`5.5.0`), pemeriksaan semantik pra-deposit (ISSN/ORCID/ROR/DOI/URL), skor kualitas metadata, dan sanitasi XML OJS otomatis. |
 | Simulasi Penilaian Arjuna 2021 | `/arjuna-2021/` | Simulasi skor total, subtotal manajemen/substansi, peringkat, reset, dan cetak/PDF. |
 | Simulasi Penilaian Arjuna 2026 | `/arjuna-2026/` | Pemeriksaan awal, kelayakan, simulasi skor tata kelola dan mutu artikel berdasarkan Juknis 2026. |
 | DOAJ Precheck | `/doaj-precheck/` | Checklist required/recommended, status kesiapan, reset, dan print. |
@@ -37,6 +38,15 @@ docs/
 │   └── assets/
 │       ├── app.js
 │       └── styles.css
+├── crossref-xml-check/
+│   ├── index.html
+│   ├── assets/
+│   │   ├── app.js
+│   │   ├── styles.css
+│   │   └── *.js
+│   └── schemas/
+│       ├── catalog.json
+│       └── crossref-*.json
 ├── arjuna-2021/
 │   └── index.html
 ├── arjuna-2026/
@@ -131,6 +141,8 @@ Pemeriksaan HTTP dasar:
 curl -I http://127.0.0.1:8765/
 curl -I http://127.0.0.1:8765/arjuna-2026/
 curl -I http://127.0.0.1:8765/doi-xml-repair/doi_xml_repair.py
+curl -I http://127.0.0.1:8765/crossref-xml-check/
+curl -I http://127.0.0.1:8765/crossref-xml-check/schemas/catalog.json
 ```
 
 Setiap URL seharusnya mengembalikan status `200`.

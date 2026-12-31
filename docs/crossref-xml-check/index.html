@@ -1,0 +1,346 @@
+<!--
+Developed by Ikhwan Arief (ikhwan[at]unand.ac.id).
+Copyright (c) 2026 Ikhwan Arief. Copyright held by the application developer.
+All rights reserved. Unauthorized copying or redistribution is prohibited.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crossref XML Check - Metadata Quality &amp; XSD Validator</title>
+    <meta
+      name="description"
+      content="Static browser-based Crossref XML XSD validator (4.3.6 to 5.5.0), pre-flight deposit checker, Participation Report metadata quality scorer, and safe OJS XML sanitizer."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111111'/%3E%3Cpath d='M18 18h28v6H18zm0 11h28v6H18zm0 11h18v6H18z' fill='white'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/toolkit.css" />
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body class="xml-check-page">
+    <div class="toolkit-topbar">
+      <div class="toolkit-topbar-inner">
+        <div class="toolkit-brand">
+          <strong>Journals Toolkit</strong>
+          <span>Public tools for journal managers</span>
+        </div>
+        <nav class="toolkit-nav" aria-label="Application navigation">
+          <a href="../">Portal</a>
+          <a href="../oai-pmh/">OAI-PMH</a>
+          <a href="../ojs-version-checker/">OJS Checker</a>
+          <a href="../doi-xml-repair/">DOI XML Repair</a>
+          <a href="../crossref-xml-check/" aria-current="page">Crossref XML Check</a>
+          <a href="../arjuna-2021/">Arjuna 2021</a>
+          <a href="../arjuna-2026/">Arjuna 2026</a>
+          <a href="../doaj-precheck/">DOAJ Precheck</a>
+          <a href="../evaluasi-diri-jurnal/">Self-Evaluation</a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="xml-check-shell">
+      <section class="xml-hero">
+        <div>
+          <p class="eyebrow">Crossref Metadata Quality &amp; XSD Validator</p>
+          <h1>Crossref XML Check</h1>
+          <p class="lead">
+            Validate OJS and publisher deposit XML against official Crossref XSD schemas (<mark class="highlight-run">4.3.6 to 5.5.0</mark>), catch pre-flight checksum and semantic deposit blockers, score Participation Report completeness, and sanitize XML safely in one click.
+          </p>
+          <div class="privacy-pill-row">
+            <span class="privacy-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Processed locally in browser — your XML is NOT deposited
+            </span>
+            <span class="privacy-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Bundled XSD 4.3.6, 4.4.2, 5.3.0, 5.3.1, 5.4.0 &amp; 5.5.0
+            </span>
+          </div>
+        </div>
+        <div class="xml-hero-card" aria-label="Crossref XML Check workflow">
+          <ul class="xml-flow-list">
+            <li>
+              <b>1</b>
+              <div>
+                <strong>Upload or Paste XML</strong>
+                <span>Inspect single files, multi-file OJS batches, or live XML markup directly.</span>
+              </div>
+            </li>
+            <li>
+              <b>2</b>
+              <div>
+                <strong>Official XSD &amp; Pre-Flight Checks</strong>
+                <span>Catch schema order errors plus ISSN, ORCID, ROR, DOI, date, and &amp;nbsp; traps.</span>
+              </div>
+            </li>
+            <li>
+              <b>3</b>
+              <div>
+                <strong>Participation Quality &amp; Live API</strong>
+                <span>Audit 8 Crossref metadata dimensions and verify ISSN-title &amp; timestamp alignment.</span>
+              </div>
+            </li>
+            <li>
+              <b>4</b>
+              <div>
+                <strong>Safe Auto-Fix &amp; Clean Export</strong>
+                <span>Preview unified line diffs, download clean XML, or export Markdown/CSV reports.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <details class="instructions-card">
+        <summary>Quick Start Guide &amp; How This Improves Upon Crossref's Legacy Parser</summary>
+        <ol>
+          <li><strong>Select Input:</strong> Drop one or multiple <code>.xml</code> files exported from OJS (or switch to <em>Paste / Edit XML</em> to inspect raw markup). Unlike Crossref's legacy <code>parser.html</code>, files validate immediately on the first click without 302 redirect loss.</li>
+          <li><strong>Auto-Detect or Pin Schema:</strong> Leave schema on <em>Auto-detect</em> (supports <code>4.3.6</code> through <code>5.5.0</code> even when <code>xsi:schemaLocation</code> is missing or contains a stray <code>&amp;nbsp;</code>), or pin a target version to test migration readiness.</li>
+          <li><strong>Inspect Diagnostics &amp; Jump to Line:</strong> Click any <code>Line : Col →</code> badge to jump straight to the highlighted line in the XML Source Viewer and follow the OJS menu path to fix root metadata issues.</li>
+          <li><strong>Sanitize &amp; Export:</strong> Open <em>Auto-Fix &amp; Export</em> to strip BOM/control bytes, convert HTML entities, normalize <code>xsi:schemaLocation</code>, optionally refresh <code>&lt;timestamp&gt;</code>, and download ready-to-deposit XML.</li>
+        </ol>
+      </details>
+
+      <section class="input-card" aria-label="XML Input and Schema Controls">
+        <div class="section-header-row">
+          <div>
+            <h2>XML Input</h2>
+            <p>Upload one or more Crossref deposit XML files or paste/edit XML markup directly.</p>
+          </div>
+          <div class="mode-toggle" role="group" aria-label="Input mode">
+            <button type="button" id="modeUploadBtn" aria-pressed="true">Upload XML File(s)</button>
+            <button type="button" id="modeEditorBtn" aria-pressed="false">Paste / Edit XML</button>
+          </div>
+        </div>
+
+        <div id="uploadDropWrap">
+          <label class="file-drop" id="fileDropZone" for="xmlFileInput">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="12" y1="18" x2="12" y2="12" />
+              <polyline points="9 15 12 12 15 15" />
+            </svg>
+            <span class="file-drop-title" id="fileDropLabel">Drop Crossref .xml file(s) here or click to browse</span>
+            <span class="file-drop-hint">Accepts .xml (single file or multi-file batch). Validated 100% locally in your browser.</span>
+            <input id="xmlFileInput" type="file" accept=".xml,text/xml,application/xml" multiple />
+          </label>
+        </div>
+
+        <div id="editorPanelWrap" class="xml-editor-wrap" hidden>
+          <label for="xmlEditorInput">Crossref Deposit XML Markup</label>
+          <textarea
+            id="xmlEditorInput"
+            spellcheck="false"
+            placeholder="<?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#10;<doi_batch version=&quot;5.3.1&quot; xmlns=&quot;http://www.crossref.org/schema/5.3.1&quot; ...>"
+          ></textarea>
+        </div>
+
+        <div class="controls-toolbar">
+          <div class="control-field">
+            <label for="schemaSelect">Target Crossref Schema</label>
+            <select id="schemaSelect">
+              <option value="auto" selected>Auto-detect from XML (Recommended)</option>
+              <option value="5.5.0">Crossref 5.5.0 (Latest + CRediT)</option>
+              <option value="5.4.0">Crossref 5.4.0</option>
+              <option value="5.3.1">Crossref 5.3.1 (ROR Affiliations)</option>
+              <option value="5.3.0">Crossref 5.3.0</option>
+              <option value="4.4.2">Crossref 4.4.2 (OJS 3.3 / 3.4)</option>
+              <option value="4.3.6">Crossref 4.3.6 (OJS Legacy)</option>
+            </select>
+          </div>
+
+          <div class="sample-actions">
+            <button type="button" class="button secondary" id="loadValidSampleBtn">Load Valid 5.3.1 Sample</button>
+            <button type="button" class="button secondary" id="loadBrokenSampleBtn">Load Broken OJS Sample</button>
+          </div>
+
+          <div class="primary-actions">
+            <button type="button" class="button secondary" id="resetBtn">Reset</button>
+            <button type="button" class="button primary" id="validateBtn">Validate XML</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="batch-files-card" id="batchFilesCard" aria-label="Batch files switcher" hidden>
+        <div class="section-header-row" style="margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0;">Batch Files</h3>
+            <p id="batchCountLabel" style="margin:2px 0 0;">Multiple files analyzed</p>
+          </div>
+        </div>
+        <div class="batch-file-pills" id="batchFilePills"></div>
+      </section>
+
+      <section class="results-shell" id="resultsShell" aria-label="Validation Results" hidden>
+        <div class="verdict-banner" id="verdictBanner">
+          <div>
+            <strong id="verdictTitle">Ready to Deposit</strong>
+            <span id="verdictSubtitle">Validation summary</span>
+          </div>
+          <button type="button" class="button secondary" id="quickAutoFixBtn" hidden>Review Safe Auto-Fix →</button>
+        </div>
+
+        <div class="audit-metrics-grid">
+          <div class="audit-metric-card">
+            <span class="audit-metric-label">Verdict</span>
+            <strong class="audit-metric-value" id="metricVerdict">—</strong>
+            <span class="audit-metric-sub" id="metricVerdictSub">—</span>
+          </div>
+          <div class="audit-metric-card">
+            <span class="audit-metric-label">Schema</span>
+            <strong class="audit-metric-value" id="metricSchema">—</strong>
+            <span class="audit-metric-sub" id="metricSchemaSub">—</span>
+          </div>
+          <div class="audit-metric-card">
+            <span class="audit-metric-label">Blockers</span>
+            <strong class="audit-metric-value" id="metricBlockers">0</strong>
+            <span class="audit-metric-sub">XSD &amp; fatal errors</span>
+          </div>
+          <div class="audit-metric-card">
+            <span class="audit-metric-label">Warnings</span>
+            <strong class="audit-metric-value" id="metricWarnings">0</strong>
+            <span class="audit-metric-sub">Conflict &amp; URL risks</span>
+          </div>
+          <div class="audit-metric-card">
+            <span class="audit-metric-label">Quality Score</span>
+            <strong class="audit-metric-value" id="metricQuality">0%</strong>
+            <span class="audit-metric-sub" id="metricQualitySub">—</span>
+          </div>
+          <div class="audit-metric-card">
+            <span class="audit-metric-label">Records</span>
+            <strong class="audit-metric-value" id="metricRecords">0</strong>
+            <span class="audit-metric-sub" id="metricRecordsSub">—</span>
+          </div>
+        </div>
+
+        <div class="workspace-tabs-bar">
+          <div class="tabs" role="tablist" aria-label="Inspection views">
+            <button type="button" role="tab" class="tab-button active" aria-selected="true" id="tabBtnDiagnostics">
+              Diagnostics
+            </button>
+            <button type="button" role="tab" class="tab-button" aria-selected="false" id="tabBtnSource">
+              XML Source
+            </button>
+            <button type="button" role="tab" class="tab-button" aria-selected="false" id="tabBtnQuality">
+              Quality &amp; Records
+            </button>
+            <button type="button" role="tab" class="tab-button" aria-selected="false" id="tabBtnAutofix">
+              Auto-Fix &amp; Export
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Diagnostics -->
+        <div id="paneDiagnostics" class="tab-pane" role="tabpanel">
+          <div class="diag-toolbar">
+            <div class="filter-pills" id="filterPillsWrap"></div>
+            <input
+              type="search"
+              id="diagSearchInput"
+              class="diag-search"
+              placeholder="Filter by code, tag, or OJS hint..."
+              aria-label="Filter diagnostics"
+            />
+          </div>
+          <div class="diag-list" id="diagList"></div>
+        </div>
+
+        <!-- Tab 2: XML Source Viewer -->
+        <div id="paneSource" class="tab-pane" role="tabpanel" hidden>
+          <p class="muted" id="codeViewerStatus" style="margin:0 0 10px;font-size:13.5px;"></p>
+          <div class="code-viewer-box" id="codeViewerBox"></div>
+        </div>
+
+        <!-- Tab 3: Quality & Records -->
+        <div id="paneQuality" class="tab-pane" role="tabpanel" hidden>
+          <h3>Crossref Participation Report Readiness</h3>
+          <p class="muted" style="margin:0 0 14px;font-size:14px;">
+            Coverage across the 8 key metadata enrichment dimensions tracked by Crossref Participation Reports and downstream harvesters.
+          </p>
+          <div class="quality-grid" id="qualityBarsGrid"></div>
+
+          <div class="subcard">
+            <h3>Batch Header &amp; Journal Identity</h3>
+            <div class="meta-kv-grid" id="batchMetaGrid"></div>
+          </div>
+
+          <div class="subcard">
+            <div class="section-header-row" style="margin-bottom:8px;">
+              <div>
+                <h3 style="margin:0;">Optional Live Crossref Registry Pre-Flight Check</h3>
+                <p style="margin:4px 0 0;">
+                  Read-only lookup against <code>api.crossref.org</code> to detect ISSN-title ownership mismatches and stale re-deposit timestamps.
+                </p>
+              </div>
+              <button type="button" class="button secondary" id="runLiveApiBtn">Run Live Crossref Registry Check</button>
+            </div>
+            <div id="liveApiResultsBox"></div>
+          </div>
+
+          <div class="subcard">
+            <h3>Records in Batch</h3>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Record Title &amp; Publication Info</th>
+                    <th>DOI</th>
+                    <th>Landing Page (<code>&lt;resource&gt;</code>)</th>
+                    <th>Quality</th>
+                  </tr>
+                </thead>
+                <tbody id="recordsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Auto-Fix & Export -->
+        <div id="paneAutofix" class="tab-pane" role="tabpanel" hidden>
+          <div class="sanitizer-bar">
+            <div>
+              <strong>Safe Non-Destructive XML Sanitizer</strong>
+              <div class="muted" style="font-size:13px;margin-top:2px;">
+                Strips UTF-8 BOM &amp; illegal XML 1.0 control bytes, converts HTML named entities, repairs <code>xsi:schemaLocation</code>, trims identifier spaces, and upgrades <code>http://orcid.org</code>.
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <label class="checkbox-inline" for="bumpTimestampCheck">
+                <input type="checkbox" id="bumpTimestampCheck" />
+                <span>Refresh <code>&lt;timestamp&gt;</code> to current UTC</span>
+              </label>
+              <button type="button" class="button primary" id="applySanitizerBtn">Apply Safe Auto-Fix &amp; Re-Validate</button>
+            </div>
+          </div>
+
+          <p class="muted" id="sanitizerNotice" style="margin:14px 0 0;font-size:13.5px;"></p>
+          <ul class="fixes-applied-list" id="appliedFixesList" hidden></ul>
+          <div class="diff-box" id="diffViewerBox" hidden></div>
+
+          <div class="export-actions-grid">
+            <button type="button" class="button secondary" id="copyCleanXmlBtn">Copy Clean XML</button>
+            <button type="button" class="button secondary" id="downloadCleanXmlBtn">Download Clean XML</button>
+            <button type="button" class="button secondary" id="exportMdBtn">Download Markdown Report</button>
+            <button type="button" class="button secondary" id="exportCsvBtn">Download CSV Diagnostics</button>
+            <button type="button" class="button secondary" id="exportJsonBtn">Download JSON Audit</button>
+          </div>
+
+          <label for="cleanXmlOutput" style="display:block;margin-top:18px;font-size:13px;">Sanitized XML Preview</label>
+          <textarea id="cleanXmlOutput" readonly spellcheck="false"></textarea>
+        </div>
+      </section>
+    </main>
+
+    <footer class="toolkit-attribution">Toolkit ini dikembangkan oleh Ikhwan Arief (ikhwan[at]unand.ac.id)</footer>
+
+    <script type="module" src="./assets/app.js"></script>
+  </body>
+</html>
